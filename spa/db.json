@@ -1,0 +1,19 @@
+{
+  "palettes": [
+    {
+      "id": "OwOwkhXmqJQ",
+      "name": "fg",
+      "colors": [
+        {
+          "id": "4ccc26b6-9e75-4023-b902-ebdfe0a9bc51",
+          "hex": "#ff0000"
+        },
+        {
+          "id": "58a813fb-618a-4e16-84d0-b762641d5341",
+          "hex": "#00aaff"
+        }
+      ]
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
