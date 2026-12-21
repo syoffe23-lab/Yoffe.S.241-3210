@@ -5,6 +5,7 @@ import type { Color, ColorPalette } from '../types/color';
 import { getPalettes, createPalette, updatePalette } from '../api/palettes';
 import { rgbToHex, hslToHex, hexToRgb, hexToHsl } from '../utils/colors';
 import { isValidHex, isValidRgb, isValidHsl } from '../utils/validation';
+import ColorCard from '../components/ColorCard.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -259,26 +260,14 @@ watch(() => route.params.id, loadPalette, { immediate: true });
         <p v-if="colors.length === 0">Цветов пока нет</p>
 
         <div class="color-list">
-            <article
-                v-for="color in colors"
-                :key="color.id"
-                class="color-card"
-            >
-                <div
-                    class="preview"
-                    :style="{ backgroundColor: color.hex }"
-                ></div>
-
-                <p>{{ color.hex }}</p>
-
-                <button @click="editColor(color)">
-                    Изменить
-                </button>
-
-                <button @click="removeColor(color.id)">
-                    Удалить
-                </button>
-            </article>
+            <ColorCard
+    v-for="color in colors"
+    :key="color.id"
+    :hex="color.hex"
+    :editable="true"
+    @edit="editColor(color)"
+    @remove="removeColor(color.id)"
+/>
         </div>
 
         <p v-if="error" class="error">{{ error }}</p>
